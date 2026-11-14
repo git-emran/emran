@@ -15,7 +15,7 @@ export default function Home() {
                 Emran Hossain
               </h1>
               <div className="leading-relaxed opacity-90">
-                I <strong className="font-serif">Design </strong> and <strong className="font-serif">Build</strong> Softwares. Things I build, are different because it&apos;s made with care, shaped by experience, built to fit. You can feel the <strong className="font-serif">difference</strong>.</div>
+                I <strong className="font-serif">Design </strong> and <strong className="font-serif">Build</strong> Softwares. My work is much like a hand-made bag, made with <strong className="font-serif">care</strong>, shaped by <strong className="font-serif">experience</strong>, built to <strong className="font-serif">fit</strong> and refined through persistent iteration to meet the highest standards. </div>
             </div>
 
             {/* Project 1: GetGenie */}
@@ -62,7 +62,7 @@ export default function Home() {
                 </HoverLink>
                 {" — "}
                 <span>
-                 Creator and Maintiner of a thinking environment designed for deep work. 
+                 Creator and Lead maintainer of a Developer tool that is a thinking environment designed for deep work. 
                 </span>
               </div>
               <div className="grid grid-cols-12 md:gap-6 gap-2 -mr-[calc(100%/11)] md:mr-0">
