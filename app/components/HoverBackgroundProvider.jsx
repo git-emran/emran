@@ -1,8 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import FluidBackgroundShader from "./FluidBackgroundShader";
+import React, { createContext, useContext, useEffect } from "react";
 
 export const HOVER_PRESETS = {
   default: {
@@ -167,27 +165,22 @@ export const HOVER_PRESETS = {
   },
 };
 
-const HoverBackgroundContext = createContext({
+const defaultContextValue = {
   isHovered: false,
   setIsHovered: () => {},
   triggerHover: () => {},
   clearHover: () => {},
   style: HOVER_PRESETS.default,
-});
+};
+
+const HoverBackgroundContext = createContext(defaultContextValue);
 
 export function HoverBackgroundProvider({ children }) {
-  const pathname = usePathname();
-  const [isHovered, setIsHovered] = useState(false);
-  const [isDark, setIsDark] = useState(false);
-  const [currentStyle, setCurrentStyle] = useState(HOVER_PRESETS.default);
-  const hideTimerRef = useRef(null);
-
   // Sync dark/light theme based on system preferences
   useEffect(() => {
     if (typeof window === "undefined") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const syncTheme = (matches) => {
-      setIsDark(matches);
       if (matches) {
         document.documentElement.classList.add("dark");
       } else {
@@ -200,182 +193,9 @@ export function HoverBackgroundProvider({ children }) {
     return () => media.removeEventListener("change", handler);
   }, []);
 
-  // Guarantee hover effect is immediately cleared whenever route/page changes
-  useEffect(() => {
-    if (hideTimerRef.current) {
-      clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = null;
-    }
-    setIsHovered(false);
-  }, [pathname]);
-
-  // Clear hover on scrolling, window blur, visibility loss, or mouse leaving the viewport
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const dismissHover = () => {
-      if (hideTimerRef.current) {
-        clearTimeout(hideTimerRef.current);
-        hideTimerRef.current = null;
-      }
-      setIsHovered(false);
-    };
-
-    const handleMouseLeaveDoc = (e) => {
-      if (!e.relatedTarget && !e.toElement) {
-        dismissHover();
-      }
-    };
-
-    window.addEventListener("blur", dismissHover);
-    window.addEventListener("scroll", dismissHover, { passive: true });
-    document.addEventListener("visibilitychange", dismissHover);
-    document.addEventListener("mouseleave", handleMouseLeaveDoc);
-
-    return () => {
-      window.removeEventListener("blur", dismissHover);
-      window.removeEventListener("scroll", dismissHover);
-      document.removeEventListener("visibilitychange", dismissHover);
-      document.removeEventListener("mouseleave", handleMouseLeaveDoc);
-    };
-  }, []);
-
-  const [hoveredRects, setHoveredRects] = useState([]);
-  const [isBlurActive, setIsBlurActive] = useState(false);
-
-  const triggerHover = (customStyleOrPreset) => {
-    if (hideTimerRef.current) {
-      clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = null;
-    }
-
-    const isNavbarTrigger =
-      typeof customStyleOrPreset === "object" && customStyleOrPreset !== null
-        ? !!customStyleOrPreset.isNavbar
-        : false;
-
-    const isWorksPage = pathname === "/" || pathname === "";
-
-    // Only links on the works page (not in navbar) should trigger the hover animation
-    if (isNavbarTrigger || !isWorksPage) {
-      return;
-    }
-
-    let resolvedStyle = HOVER_PRESETS.default;
-    let rects = [];
-    let blur = false;
-
-    if (typeof customStyleOrPreset === "string" && HOVER_PRESETS[customStyleOrPreset]) {
-      resolvedStyle = HOVER_PRESETS[customStyleOrPreset];
-    } else if (typeof customStyleOrPreset === "object" && customStyleOrPreset !== null) {
-      if (customStyleOrPreset.preset && HOVER_PRESETS[customStyleOrPreset.preset]) {
-        resolvedStyle = { ...HOVER_PRESETS[customStyleOrPreset.preset], ...customStyleOrPreset };
-      } else {
-        resolvedStyle = { ...HOVER_PRESETS.default, ...customStyleOrPreset };
-      }
-      if (Array.isArray(customStyleOrPreset.rects)) {
-        rects = customStyleOrPreset.rects;
-      }
-      if (typeof customStyleOrPreset.shouldBlur === "boolean") {
-        blur = customStyleOrPreset.shouldBlur;
-      }
-    }
-
-    setHoveredRects(rects);
-    setIsBlurActive(blur);
-    setCurrentStyle(resolvedStyle);
-    setIsHovered(true);
-  };
-
-  const clearHover = (immediate = false) => {
-    if (hideTimerRef.current) {
-      clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = null;
-    }
-    if (immediate) {
-      setIsHovered(false);
-      setIsBlurActive(false);
-      setHoveredRects([]);
-    } else {
-      hideTimerRef.current = setTimeout(() => {
-        setIsHovered(false);
-        setIsBlurActive(false);
-        setHoveredRects([]);
-      }, 40);
-    }
-  };
-
-  const padX = 8;
-  const padY = 8;
-  let blurClipPath = undefined;
-  if (isHovered && isBlurActive && hoveredRects.length > 0) {
-    const holePolygons = hoveredRects
-      .map((r) => {
-        const x1 = Math.max(0, Math.round(r.x - padX));
-        const y1 = Math.round(r.y - padY);
-        const x2 = Math.round(r.x + r.width + padX);
-        const y2 = Math.round(r.y + r.height + padY);
-        return `${x1}px ${y1}px, ${x2}px ${y1}px, ${x2}px ${y2}px, ${x1}px ${y2}px, ${x1}px ${y1}px`;
-      })
-      .join(", ");
-
-    blurClipPath = `polygon(evenodd, 0 0, 100vw 0, 100vw 100vh, 0 100vh, 0 0, ${holePolygons})`;
-  }
-
   return (
-    <HoverBackgroundContext.Provider
-      value={{
-        isHovered,
-        setIsHovered,
-        triggerHover,
-        clearHover,
-        style: currentStyle,
-      }}
-    >
-      {/* Interactive fluid WebGL background shader */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none transition-opacity duration-700 ease-out"
-        style={{
-          zIndex: 0,
-          opacity: isHovered ? 1 : 0,
-          WebkitMaskImage:
-            "radial-gradient(ellipse 58% 52% at 50% 48%, rgba(0,0,0,0.28) 30%, rgba(0,0,0,0.6) 65%, black 95%)",
-          maskImage:
-            "radial-gradient(ellipse 58% 52% at 50% 48%, rgba(0,0,0,0.28) 30%, rgba(0,0,0,0.6) 65%, black 95%)",
-        }}
-      >
-        <FluidBackgroundShader
-          tint={currentStyle.tint}
-          themeBg={isDark ? "#141210" : "#ffffff"}
-          distortion={currentStyle.distortion}
-          swirl={currentStyle.swirl}
-          speed={currentStyle.speed}
-          grainMixer={currentStyle.grainMixer}
-          grainOverlay={currentStyle.grainOverlay}
-          minPixelRatio={1}
-          maxPixelCount={1500000}
-        />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-[1] w-full min-h-full">
-        {children}
-      </div>
-
-      {/* Blur overlay — blurs all content EXCEPT the hovered project section */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out"
-        style={{
-          zIndex: 10,
-          opacity: isHovered && isBlurActive ? 1 : 0,
-          backdropFilter: isHovered && isBlurActive ? "blur(3px)" : "none",
-          WebkitBackdropFilter: isHovered && isBlurActive ? "blur(3px)" : "none",
-          clipPath: blurClipPath,
-          WebkitClipPath: blurClipPath,
-        }}
-      />
+    <HoverBackgroundContext.Provider value={defaultContextValue}>
+      <div className="relative z-[1] w-full min-h-full">{children}</div>
     </HoverBackgroundContext.Provider>
   );
 }
