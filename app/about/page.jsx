@@ -240,13 +240,13 @@ export default function AboutPage() {
             <section className="mb-16 pb-16 border-b border-neutral-200/80 dark:border-neutral-800">
               <div className="mb-8">
                 <span className="font-mono text-xs uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-                  Media &amp; Walkthroughs
+                  Introduction &amp; Walkthroughs
                 </span>
                 <h2 className="text-3xl font-serif font-bold text-black dark:text-white mt-1 mb-2">
-                  Video Deep-Dives
+                  Short Introduction &amp; Video Deep-Dives
                 </h2>
                 <p className="text-base text-neutral-600 dark:text-neutral-400 max-w-2xl">
-                  Recorded explorations covering design engineering systems, tactile micro-interactions, and product architecture philosophies.
+                  Start with a 36-second introduction to my craft, then explore deeper walkthroughs on design engineering systems, micro-interactions, and product architecture.
                 </p>
               </div>
               <AboutVideos />

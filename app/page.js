@@ -222,7 +222,13 @@ export default function Home() {
           {/* Hero / Intro */}
           <header className="max-w-prose mb-12 md:mb-16">
             <h1 className="font-serif font-extrabold text-6xl sm:text-7xl md:text-8xl mt-0 mb-6 text-black dark:text-white tracking-tight">
-              Emran Hossain
+              <HoverLink
+                href="/about"
+                preset="about"
+                className="inline-block [text-decoration:none] hover:opacity-75 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+              >
+                Emran Hossain
+              </HoverLink>
             </h1>
             <p className="leading-relaxed opacity-90">
               I <strong className="font-serif">Design </strong> and{" "}

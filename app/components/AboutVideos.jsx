@@ -5,7 +5,19 @@ import HoverLink from "./HoverLink";
 
 const VIDEOS = [
   {
+    id: "promo",
+    type: "local",
+    src: "/assets/emran-hossain-promo.mp4",
+    title: "Emran Hossain — Design & Engineering Introduction",
+    category: "Short Introduction",
+    duration: "36 sec",
+    description:
+      "A concise introduction to my work at the intersection of product design, tactile interfaces, and production software engineering.",
+    preset: "hero",
+  },
+  {
     id: "reel",
+    type: "youtube",
     title: "Portfolio Reel — Design & Engineering Highlights",
     category: "Showcase Reel",
     videoId: "W62B-Zmsm2E",
@@ -16,6 +28,7 @@ const VIDEOS = [
   },
   {
     id: "about",
+    type: "youtube",
     title: "About Emran — Product Philosophy & Approach",
     category: "Story & Workflow",
     videoId: "WVf93qHZ6Kc",
@@ -41,6 +54,7 @@ export default function AboutVideos() {
           return (
             <button
               key={video.id}
+              type="button"
               onClick={() => setActiveVideoId(video.id)}
               className={`text-sm md:text-base px-4 py-2 rounded-full transition-all duration-300 cursor-pointer font-sans ${
                 isActive
@@ -56,15 +70,27 @@ export default function AboutVideos() {
 
       {/* Video Frame */}
       <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm mb-6">
-        <iframe
-          key={activeVideo.videoId}
-          src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?rel=0&modestbranding=1`}
-          title={activeVideo.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full border-0"
-          loading="lazy"
-        />
+        {activeVideo.type === "local" ? (
+          <video
+            key={activeVideo.src}
+            src={activeVideo.src}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={activeVideo.title}
+            className="absolute inset-0 w-full h-full object-contain bg-black"
+          />
+        ) : (
+          <iframe
+            key={activeVideo.videoId}
+            src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?rel=0&modestbranding=1`}
+            title={activeVideo.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+          />
+        )}
       </div>
 
       {/* Active Video Details */}
@@ -80,30 +106,32 @@ export default function AboutVideos() {
         <p className="text-base md:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
           {activeVideo.description}
         </p>
-        <div className="pt-2">
-          <HoverLink
-            href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
-            preset={activeVideo.preset}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm underline underline-offset-4 decoration-1 decoration-neutral-400 hover:decoration-black dark:hover:decoration-white font-medium text-neutral-800 dark:text-neutral-200 transition-colors"
-          >
-            <span>Watch on YouTube</span>
-            <svg
-              className="w-3.5 h-3.5 inline-block"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        {activeVideo.type === "youtube" && activeVideo.videoId && (
+          <div className="pt-2">
+            <HoverLink
+              href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
+              preset={activeVideo.preset}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm underline underline-offset-4 decoration-1 decoration-neutral-400 hover:decoration-black dark:hover:decoration-white font-medium text-neutral-800 dark:text-neutral-200 transition-colors"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-          </HoverLink>
-        </div>
+              <span>Watch on YouTube</span>
+              <svg
+                className="w-3.5 h-3.5 inline-block"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </HoverLink>
+          </div>
+        )}
       </div>
     </div>
   );
