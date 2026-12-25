@@ -267,6 +267,49 @@ strong {
   }
 }
 
+/* Homepage hero name subtle ink-sheen & hairline hover (zero JS, zero extra DOM) */
+.hero-name-hover {
+  --hero-ink: #000000;
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    var(--hero-ink) 0%,
+    var(--hero-ink) 42%,
+    #ef4444 50%,
+    var(--hero-ink) 58%,
+    var(--hero-ink) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .hero-name-hover {
+  --hero-ink: #ffffff;
+}
+
+@media (hover: hover) {
+  .hero-name-hover:hover,
+  .hero-name-hover:focus-visible {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-hover {
+    transition: none !important;
+  }
+
+  .hero-name-hover:hover,
+  .hero-name-hover:focus-visible {
+    background-position: 100% 0;
+  }
+}
+
 .font-medium {
   font-family: "Die Grotesk", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;

@@ -225,7 +225,7 @@ export default function Home() {
               <HoverLink
                 href="/about"
                 preset="about"
-                className="inline-block [text-decoration:none] hover:opacity-75 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+                className="hero-name-hover [text-decoration:none] hover:[text-decoration:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
               >
                 Emran Hossain
               </HoverLink>
