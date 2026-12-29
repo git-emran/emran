@@ -231,7 +231,7 @@ export default function Home() {
 
           {/* Left Column: Editorial Headline + Subtext */}
           <div className="lg:col-span-6">
-            <h1 className="font-serif font-normal text-4xl sm:text-[42px] md:text-[46px] leading-[1.14] tracking-[-0.02em] text-neutral-900 dark:text-white max-w-lg">
+            <h1 className="font-serif font-normal text-3xl sm:text-[42px] md:text-[44px] leading-[1.14] tracking-[-0.02em] text-neutral-900 dark:text-white max-w-lg">
               I&apos;m Emran and I bring ideas to life with{" "}
               <HoverLink
                 href="/about"
