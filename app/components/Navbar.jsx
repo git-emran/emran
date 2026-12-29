@@ -1,193 +1,143 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import HoverLink from "./HoverLink";
 import { NavbarProvider } from "./NavbarContext";
 
-function MobileNavLink({ href, preset, label, isActive }) {
-  return (
-    <HoverLink
-      preset={preset}
-      href={href}
-      className={`text-lg nav-link-hover dark:text-white dark:hover:text-gray-300 ${
-        isActive ? "font-medium" : ""
-      }`}
-    >
-      <span className="inline-flex flex-col items-center justify-center">
-        <span className={isActive ? "font-medium" : "font-normal"}>
-          {label}
-        </span>
-        <span
-          className="font-medium h-0 overflow-hidden invisible select-none"
-          aria-hidden="true"
-        >
-          {label}
-        </span>
-      </span>
-    </HoverLink>
-  );
-}
+const NAV_ITEMS = [
+  { href: "/", preset: "work", label: "Work" },
+  { href: "/timeline", preset: "hero", label: "Timeline" },
+  { href: "/about", preset: "about", label: "About" },
+  { href: "/notes", preset: "notes", label: "Notes" },
+  { href: "/interaction-archive", preset: "interactions_nav", label: "Interactions" },
+  { href: "/dev", preset: "terminal", label: "Terminal" },
+];
 
-function DesktopNavLink({ href, preset, label, isActive }) {
-  return (
-    <HoverLink
-      preset={preset}
-      href={href}
-      className={`mb-2 nav-link-hover dark:text-white dark:hover:text-gray-300 ${
-        isActive ? "font-medium" : ""
-      }`}
-    >
-      <span className="inline-flex flex-col items-end">
-        <span className={isActive ? "font-medium" : "font-normal"}>
-          {label}
-        </span>
-        <span
-          className="font-medium h-0 overflow-hidden invisible select-none"
-          aria-hidden="true"
-        >
-          {label}
-        </span>
-      </span>
-    </HoverLink>
-  );
+const SOCIAL_LINKS = [
+  {
+    href: "https://www.linkedin.com/in/emran-hossain-80ab17190/",
+    preset: "linkedin",
+    label: "LinkedIn",
+  },
+  {
+    href: "https://github.com/git-emran",
+    preset: "github",
+    label: "GitHub",
+  },
+  {
+    href: "https://www.instagram.com/designwithemran/",
+    preset: "instagram",
+    label: "Instagram",
+  },
+  {
+    href: "https://my-blog-omega-ashy.vercel.app/",
+    preset: "blog",
+    label: "Blog",
+  },
+];
+
+function isRouteActive(pathname, href) {
+  if (href === "/") {
+    return pathname === "/" || pathname.startsWith("/case-study");
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Navbar() {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   // Hide default nav in terminal mode
   if (pathname === "/dev" || pathname.startsWith("/dev/")) {
     return null;
   }
 
-  const isWorkActive = pathname === "/" || pathname.startsWith("/case-study");
-  const isTimelineActive = pathname === "/timeline" || pathname.startsWith("/timeline");
-  const isAboutActive = pathname === "/about" || pathname.startsWith("/about");
-  const isNotesActive = pathname === "/notes" || pathname.startsWith("/notes");
-  const isInteractionsActive =
-    pathname === "/interaction-archive" || pathname.startsWith("/interaction-archive");
-
   return (
     <NavbarProvider>
-      {/* Mobile Top Navigation - Persistent across page navigations */}
-      <header className="md:hidden flex flex-row items-center px-7 pt-4 pb-2 mb-6 w-full" data-navbar="true">
-        <nav className="flex flex-row gap-5" aria-label="Main Navigation">
-          <MobileNavLink
-            href="/"
-            preset="work"
-            label="Work"
-            isActive={isWorkActive}
-          />
-          <MobileNavLink
-            href="/timeline"
-            preset="hero"
-            label="Timeline"
-            isActive={isTimelineActive}
-          />
-          <MobileNavLink
-            href="/about"
-            preset="about"
-            label="About"
-            isActive={isAboutActive}
-          />
-          <MobileNavLink
-            href="/notes"
-            preset="notes"
-            label="Notes"
-            isActive={isNotesActive}
-          />
-          <MobileNavLink
-            href="/interaction-archive"
-            preset="interactions_nav"
-            label="Interactions"
-            isActive={isInteractionsActive}
-          />
-        </nav>
-      </header>
-
-      {/* Desktop Fixed Right Navigation - Persistent across page navigations */}
-      <aside
-        className="hidden md:block md:fixed md:right-8 md:top-4 z-20 pt-4 pb-20 transition-opacity"
-        aria-label="Desktop Navigation"
+      <header
+        className="sticky top-0 z-30 w-full bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80 overflow-x-clip"
         data-navbar="true"
       >
-        <div className="flex flex-col items-end text-right md:mt-0 mt-6">
-          <DesktopNavLink
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 lg:px-12 h-14 flex items-center justify-between gap-4 min-w-0">
+          {/* Left Identity */}
+          <HoverLink
             href="/"
             preset="work"
-            label="Work"
-            isActive={isWorkActive}
-          />
-          <DesktopNavLink
-            href="/timeline"
-            preset="hero"
-            label="Timeline"
-            isActive={isTimelineActive}
-          />
-          <DesktopNavLink
-            href="/about"
-            preset="about"
-            label="About"
-            isActive={isAboutActive}
-          />
-          <DesktopNavLink
-            href="/notes"
-            preset="notes"
-            label="Notes"
-            isActive={isNotesActive}
-          />
-          <DesktopNavLink
-            href="/interaction-archive"
-            preset="interactions_nav"
-            label="Interactions"
-            isActive={isInteractionsActive}
-          />
-          <HoverLink
-            preset="terminal"
-            className="mb-8 nav-link-hover dark:text-white dark:hover:text-gray-300"
-            href="/dev"
+            onClick={() => setMobileOpen(false)}
+            className="no-underline hover:no-underline flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.08em] uppercase min-w-0"
           >
-            Terminal mode
+            <span className="font-semibold text-neutral-900 dark:text-white shrink-0">
+              Emran Hossain
+            </span>
+            <span className="hidden lg:inline text-neutral-400 dark:text-neutral-500 font-normal truncate">
+              Product Design Lead + Engineer
+            </span>
           </HoverLink>
-          <HoverLink
-            preset="linkedin"
-            className="mb-2 nav-link-hover dark:text-white dark:hover:text-gray-300"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.linkedin.com/in/emran-hossain-80ab17190/"
+
+          {/* Desktop Navigation */}
+          <nav
+            className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 shrink-0"
+            aria-label="Main Navigation"
           >
-            LinkedIn
-          </HoverLink>
-          <HoverLink
-            preset="github"
-            className="mb-2 nav-link-hover dark:text-white dark:hover:text-gray-300"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://github.com/git-emran"
+            {NAV_ITEMS.map((item) => {
+              const active = isRouteActive(pathname, item.href);
+              return (
+                <HoverLink
+                  key={item.href}
+                  href={item.href}
+                  preset={item.preset}
+                  className={`no-underline hover:no-underline text-[11px] tracking-[0.08em] uppercase font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? "text-blue-600 dark:text-blue-400"
+                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </HoverLink>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden shrink-0 text-[11px] tracking-[0.08em] uppercase font-medium text-neutral-700 dark:text-neutral-200 py-1.5 px-2 -mr-2 cursor-pointer"
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
           >
-            GitHub
-          </HoverLink>
-          <HoverLink
-            preset="instagram"
-            className="mb-2 nav-link-hover dark:text-white dark:hover:text-gray-300"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.instagram.com/designwithemran/"
-          >
-            Instagram
-          </HoverLink>
-          <HoverLink
-            preset="blog"
-            className="mb-2 nav-link-hover dark:text-white dark:hover:text-gray-300"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://my-blog-omega-ashy.vercel.app/"
-          >
-            Blog
-          </HoverLink>
+            {mobileOpen ? "Close" : "Menu"}
+          </button>
         </div>
-      </aside>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileOpen && (
+          <nav
+            className="md:hidden border-t border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-black px-5 sm:px-8 py-4 flex flex-col gap-3"
+            aria-label="Mobile Navigation"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = isRouteActive(pathname, item.href);
+              return (
+                <HoverLink
+                  key={item.href}
+                  href={item.href}
+                  preset={item.preset}
+                  onClick={() => setMobileOpen(false)}
+                  className={`no-underline hover:no-underline text-xs tracking-[0.08em] uppercase font-medium py-1.5 ${
+                    active
+                      ? "text-blue-600 dark:text-blue-400"
+                      : "text-neutral-600 dark:text-neutral-300"
+                  }`}
+                >
+                  {item.label}
+                </HoverLink>
+              );
+            })}
+          </nav>
+        )}
+      </header>
     </NavbarProvider>
   );
 }
@@ -202,46 +152,27 @@ export function MobileBottomNav() {
 
   return (
     <NavbarProvider>
-      <footer className="md:hidden flex flex-row flex-wrap px-7 py-2 pb-10 w-full mt-auto" data-navbar="true">
-      <HoverLink
-        preset="linkedin"
-        className="text-left nav-link-hover text-lg dark:text-white inline-block transition"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://www.linkedin.com/in/emran-hossain-80ab17190/"
+      <footer
+        className="w-full border-t border-neutral-200/70 dark:border-neutral-800/70 bg-white/60 dark:bg-black/60 mt-auto"
+        data-navbar="true"
       >
-        LinkedIn
-      </HoverLink>
-      <span className="mx-1 text-lg text-gray-400 dark:text-gray-500">/</span>
-      <HoverLink
-        preset="github"
-        className="text-left nav-link-hover text-lg dark:text-white inline-block transition"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://github.com/git-emran"
-      >
-        GitHub
-      </HoverLink>
-      <span className="mx-1 text-lg text-gray-400 dark:text-gray-500">/</span>
-      <HoverLink
-        preset="instagram"
-        className="text-left nav-link-hover text-lg dark:text-white inline-block transition"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://www.instagram.com/designwithemran/"
-      >
-        Instagram
-      </HoverLink>
-      <span className="mx-1 text-lg text-gray-400 dark:text-gray-500">/</span>
-      <HoverLink
-        preset="blog"
-        className="text-left nav-link-hover text-lg dark:text-white inline-block transition"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://my-blog-omega-ashy.vercel.app/"
-      >
-        Blog
-      </HoverLink>
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 lg:px-12 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] tracking-[0.08em] uppercase text-neutral-500 dark:text-neutral-400">
+          <span>© {new Date().getFullYear()} Emran Hossain</span>
+          <div className="flex flex-wrap items-center gap-5">
+            {SOCIAL_LINKS.map((link) => (
+              <HoverLink
+                key={link.label}
+                preset={link.preset}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-underline hover:no-underline text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
+              >
+                {link.label}
+              </HoverLink>
+            ))}
+          </div>
+        </div>
       </footer>
     </NavbarProvider>
   );

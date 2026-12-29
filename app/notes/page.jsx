@@ -50,50 +50,49 @@ const notes = [
 
 export default function NotesPage() {
   return (
-    <main className="tracking-tight md:px-2 md:py-1 px-0 py-1 bg-transparent text-black dark:text-white min-h-screen flex flex-col">
-
-      <div className="bg-transparent text-lg dark:text-white flex-1 w-full">
-        <div className="grid grid-cols-12 px-7">
-          <div className="col-span-12 md:col-span-11 lg:col-span-7 md:col-span-9 max-w-screen-lg pb-5 leading-relaxed">
-            <h1 className="text-4xl font-serif mb-12 mt-4 tracking-tight">
-              <HoverLink
-                preset="hero"
-                className="font-bold font-serif text-black hover:text-gray-800 hover:no-underline no-underline dark:text-white dark:hover:text-gray-300"
-                href="/"
-              >
-                Emran Hossain
-                <span className="font-serif font-semibold"> — Notes</span>
-              </HoverLink>
-            </h1>
-
-            {notes.map((note) => (
-              <div
-                key={note.slug}
-                className="mb-16 xl:mr-60 lg:mr-30 md:mr-10 max-w-prose text-black dark:text-white"
-              >
-                <HoverLink
-                  href={note.href}
-                  preset={note.preset}
-                  target={note.isExternal ? "_blank" : undefined}
-                  rel={note.isExternal ? "noopener noreferrer" : undefined}
-                  className="block group post-link no-underline"
-                >
-                  <div className="w-full">
-                    <div className="text-neutral-500 mb-3 dark:text-neutral-400 font-mono text-sm">
-                      {note.date}
-                    </div>
-                    <div className="font-medium text-black block mb-2 dark:text-white group-hover:underline">
-                      <span className="post-title text-xl font-serif font-bold">{note.title}</span>
-                    </div>
-                    <p className="text-neutral-800 mb-4 mt-0 dark:text-neutral-200 leading-relaxed text-base md:text-lg">
-                      {note.excerpt}
-                    </p>
-                  </div>
-                </HoverLink>
-              </div>
-            ))}
+    <main className="bg-[#f8f9fb] dark:bg-black text-neutral-900 dark:text-white flex-1">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 lg:px-12 pt-12 pb-20 md:pt-16 md:pb-28 leading-relaxed">
+        <header className="relative pb-10 md:pb-12 border-b border-neutral-200/80 dark:border-neutral-800 mb-10 md:mb-12">
+          <span
+            aria-hidden="true"
+            className="hidden lg:block absolute right-0 top-1 w-2 h-2 rounded-full bg-blue-500/70 dark:bg-blue-400/70"
+          />
+          <div className="text-[11px] uppercase tracking-[0.08em] text-blue-600 dark:text-blue-400 font-medium mb-3">
+            Writing &amp; Reflections
           </div>
+          <h1 className="font-serif font-normal text-4xl sm:text-[42px] md:text-[48px] tracking-[-0.02em] leading-[1.14] text-neutral-900 dark:text-white">
+            Notes on{" "}
+            <span className="italic underline decoration-blue-600 dark:decoration-blue-400 decoration-2 underline-offset-[5px]">
+              design + engineering
+            </span>
+            .
+          </h1>
+        </header>
 
+        <div className="divide-y divide-neutral-200/80 dark:divide-neutral-800 max-w-4xl">
+          {notes.map((note) => (
+            <article key={note.slug} className="py-8 first:pt-0">
+              <HoverLink
+                href={note.href}
+                preset={note.preset}
+                target={note.isExternal ? "_blank" : undefined}
+                rel={note.isExternal ? "noopener noreferrer" : undefined}
+                className="group no-underline hover:no-underline grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-x-8 items-baseline"
+              >
+                <div className="md:col-span-3 text-[11px] uppercase tracking-[0.08em] font-medium text-neutral-400 dark:text-neutral-500">
+                  {note.date}
+                </div>
+                <div className="md:col-span-9">
+                  <h2 className="font-serif font-normal text-2xl text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
+                    {note.title}
+                  </h2>
+                  <p className="text-[15.5px] leading-relaxed text-neutral-600 dark:text-neutral-300">
+                    {note.excerpt}
+                  </p>
+                </div>
+              </HoverLink>
+            </article>
+          ))}
         </div>
       </div>
     </main>

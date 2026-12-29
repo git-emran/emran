@@ -304,90 +304,75 @@ export default function TimelinePage() {
   }, []);
 
   return (
-    <main className="tracking-tight md:px-2 md:py-1 px-0 py-1 bg-transparent text-black dark:text-white min-h-screen flex flex-col font-sans">
-
-      {/* Main Content Layout */}
-      <div className="bg-transparent text-lg dark:text-white flex-1 w-full">
-        <div className="grid grid-cols-12 px-7">
-          <div className="col-span-12 md:col-span-11 lg:col-span-8 max-w-3xl pb-24 leading-relaxed">
-            {/* Top Bar Header (Reference Layout) */}
-            <div className="flex flex-row justify-between items-baseline pt-4 pb-12 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
-              <HoverLink
-                href="/"
-                preset="hero"
-                className="font-normal text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white transition-colors"
-              >
-                Emran Hossain
-              </HoverLink>
-              <span className="text-right text-neutral-500 dark:text-neutral-400">
-                Product Designer · Copenhagen
-              </span>
-            </div>
-
-            {/* Currently At Header (Matching Reference Image Accent Style) */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight mb-8 text-black dark:text-white">
-              Currently at{" "}
-              <HoverLink
-                href="https://tiblo.dk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                preset="hero"
-                className="text-[#DE5E38] dark:text-[#F37A57] hover:underline transition-colors"
-              >
-                Tiblo Digital.
-              </HoverLink>
-            </h1>
-
-            {/* Subtle Divider Rule */}
-            <hr className="border-t border-neutral-200 dark:border-neutral-800 my-8 md:my-10" />
-
-            {/* Timeline Sections List */}
-            <div className="space-y-12 md:space-y-14">
-              {timelineData.map((section) => (
-                <div
-                  key={section.company}
-                  className="grid grid-cols-12 gap-y-3 gap-x-4 md:gap-x-8 items-start"
-                >
-                  {/* Left Column: Company Name */}
-                  <div className="col-span-12 sm:col-span-4 md:col-span-4">
-                    <h2 className="text-base sm:text-lg font-normal text-black dark:text-white">
-                      {section.company}
-                    </h2>
-                  </div>
-
-                  {/* Middle and Right Columns: Stack of Projects with Years */}
-                  <div className="col-span-12 sm:col-span-8 md:col-span-8 space-y-3.5 sm:space-y-4">
-                    {section.items.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex flex-row justify-between items-baseline group"
-                      >
-                        {/* Middle: Project Title with Dotted Underline */}
-                        <div className="flex-1 pr-4">
-                          <button
-                            type="button"
-                            onClick={() => setActiveItem(item)}
-                            className="text-left font-normal text-base sm:text-lg text-neutral-800 dark:text-neutral-200 group-hover:text-black dark:group-hover:text-white transition-colors cursor-pointer border-b border-dashed border-neutral-300 dark:border-neutral-600 group-hover:border-black dark:group-hover:border-white pb-0.5 inline-block"
-                          >
-                            {item.title}
-                          </button>
-                        </div>
-
-                        {/* Right: Year */}
-                        <div className="text-right flex-shrink-0">
-                          <span className="text-base sm:text-lg text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
-                            {item.year}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+    <main className="bg-[#f8f9fb] dark:bg-black text-neutral-900 dark:text-white flex-1">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 lg:px-12 pt-12 pb-20 md:pt-16 md:pb-28 leading-relaxed">
+        {/* Header */}
+        <header className="relative pb-10 md:pb-12 border-b border-neutral-200/80 dark:border-neutral-800 mb-10 md:mb-12">
+          <span
+            aria-hidden="true"
+            className="hidden lg:block absolute right-0 top-1 w-2 h-2 rounded-full bg-blue-500/70 dark:bg-blue-400/70"
+          />
+          <div className="text-[11px] uppercase tracking-[0.08em] text-blue-600 dark:text-blue-400 font-medium mb-3">
+            Career Timeline
           </div>
+          <h1 className="font-serif font-normal text-4xl sm:text-[42px] md:text-[48px] tracking-[-0.02em] leading-[1.14] text-neutral-900 dark:text-white">
+            Currently at{" "}
+            <HoverLink
+              href="https://tiblo.dk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              preset="hero"
+              className="italic underline decoration-blue-600 dark:decoration-blue-400 decoration-2 underline-offset-[5px] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              Tiblo Digital
+            </HoverLink>
+            .
+          </h1>
+        </header>
 
+        {/* Timeline Sections List */}
+        <div className="space-y-12 md:space-y-14 max-w-4xl">
+          {timelineData.map((section) => (
+            <div
+              key={section.company}
+              className="grid grid-cols-12 gap-y-3 gap-x-4 md:gap-x-8 items-start"
+            >
+              {/* Left Column: Company Name */}
+              <div className="col-span-12 sm:col-span-4">
+                <h2 className="text-[15.5px] font-medium text-neutral-900 dark:text-white">
+                  {section.company}
+                </h2>
+                <p className="text-[12px] text-neutral-400 dark:text-neutral-500 mt-0.5">
+                  {section.period}
+                </p>
+              </div>
 
+              {/* Middle and Right Columns: Stack of Projects with Years */}
+              <div className="col-span-12 sm:col-span-8 space-y-3.5 sm:space-y-4">
+                {section.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-row justify-between items-baseline group"
+                  >
+                    <div className="flex-1 pr-4">
+                      <button
+                        type="button"
+                        onClick={() => setActiveItem(item)}
+                        className="text-left font-normal text-[15.5px] sm:text-base text-neutral-700 dark:text-neutral-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors cursor-pointer border-b border-dashed border-neutral-300 dark:border-neutral-700 group-hover:border-blue-600 dark:group-hover:border-blue-400 pb-0.5 inline-block"
+                      >
+                        {item.title}
+                      </button>
+                    </div>
+                    <div className="text-right flex-shrink-0">
+                      <span className="text-[13px] font-mono text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                        {item.year}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

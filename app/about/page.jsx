@@ -11,42 +11,31 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="tracking-tight md:px-2 md:py-1 px-0 py-1 bg-transparent text-black dark:text-white min-h-screen flex flex-col font-sans">
-
-      {/* Main Content Grid */}
-      <div className="bg-transparent text-lg dark:text-white flex-1 w-full">
-        <div className="grid grid-cols-12 px-7">
-          <div className="col-span-12 md:col-span-11 lg:col-span-8 xl:col-span-8 max-w-4xl pb-24 leading-relaxed">
-            {/* Top Bar Subheader */}
-            <div className="flex flex-row justify-between items-baseline pt-4 pb-10 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
-              <HoverLink
-                href="/"
-                preset="hero"
-                className="font-normal text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white transition-colors"
-              >
-                Emran Hossain
-              </HoverLink>
-              <span className="text-right text-neutral-500 dark:text-neutral-400 font-mono text-xs md:text-sm">
-                Product Design Lead · Copenhagen
-              </span>
-            </div>
-
-            {/* Editorial Hero Statement */}
-            <header className="mb-14">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-800 mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100" />
-                About &amp; Philosophy
-              </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-black dark:text-white tracking-tight leading-[1.12] mb-6">
-                Designing at the seam of taste, systems architecture, and production code.
-              </h1>
-              <p className="text-xl sm:text-2xl text-neutral-800 dark:text-neutral-200 font-sans leading-relaxed tracking-tight max-w-3xl">
-                I build fast, intuitive digital products from pixel-perfect interfaces to backend systems that scale. Over seven years spanning B2B SaaS, AI/ML tools, and developer platforms, I&apos;ve learned a single truth {" "}
-                <span className="italic font-semibold text-black dark:text-white">
-                  "A Good Software depends on how Intuitive it is".
-                </span>
-              </p>
-            </header>
+    <main className="bg-[#f8f9fb] dark:bg-black text-neutral-900 dark:text-white flex-1">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 lg:px-12 pt-12 pb-20 md:pt-16 md:pb-28 leading-relaxed">
+        {/* Editorial Hero Statement */}
+        <header className="relative mb-14 md:mb-16">
+          <span
+            aria-hidden="true"
+            className="hidden lg:block absolute right-0 top-1 w-2 h-2 rounded-full bg-blue-500/70 dark:bg-blue-400/70"
+          />
+          <div className="text-[11px] uppercase tracking-[0.08em] text-blue-600 dark:text-blue-400 font-medium mb-3">
+            About &amp; Philosophy
+          </div>
+          <h1 className="font-serif font-normal text-4xl sm:text-[42px] md:text-[48px] text-neutral-900 dark:text-white tracking-[-0.02em] leading-[1.14] max-w-3xl mb-5">
+            Designing at the seam of taste, systems architecture, and{" "}
+            <span className="italic underline decoration-blue-600 dark:decoration-blue-400 decoration-2 underline-offset-[5px]">
+              production code
+            </span>
+            .
+          </h1>
+          <p className="text-[16px] sm:text-[17px] text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
+            I build fast, intuitive digital products from pixel-perfect interfaces to backend systems that scale. Over seven years spanning B2B SaaS, AI/ML tools, and developer platforms, I&apos;ve learned a single truth:{" "}
+            <span className="italic font-serif text-neutral-900 dark:text-white">
+              &ldquo;A Good Software depends on how Intuitive it is.&rdquo;
+            </span>
+          </p>
+        </header>
 
             {/* Bio & Portrait Composition */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-16 pb-16 border-b border-neutral-200/80 dark:border-neutral-800">
@@ -448,10 +437,7 @@ export default function AboutPage() {
                   </HoverLink>
                 </div>
               </div>
-            </section>
-          </div>
-
-        </div>
+        </section>
       </div>
     </main>
   );

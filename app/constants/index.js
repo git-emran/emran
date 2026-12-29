@@ -557,13 +557,13 @@ export const projects = [
         title: "Keep Work Organized",
         content:
           "I added Kanban boards, daily notes, and task progress indicators so ideas could move from quick notes to organized work without leaving the app.",
-        image: "/assets/projects/writer-5.gif"
+        image: "/assets/projects/writer-5.webp"
       },
       {
         title: "Bring Coding Tools Into Writing",
         content:
           "I integrated language-server features for code intelligence across multiple languages and added AI-assisted writing to help with drafting and editing in context.",
-        image: "/assets/projects/writer-ai.gif"
+        image: "/assets/projects/writer-ai.webp"
       }
     ],
 
