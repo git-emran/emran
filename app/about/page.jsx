@@ -37,128 +37,128 @@ export default function AboutPage() {
           </p>
         </header>
 
-            {/* Bio & Portrait Composition */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-16 pb-16 border-b border-neutral-200/80 dark:border-neutral-800">
-              {/* Narrative Left Column */}
-              <div className="lg:col-span-7 space-y-6 text-lg text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                <p>
-                  Most digital products lose their soul in handoff—between Figma canvases and Git pull requests. My work lives in the space where design and engineering are the same craft. I conceive systems with deep empathy for browser paint cycles, layout thrashing, and React reconciliation.
-                </p>
-                <p>
-                  Whether leading the 0→1 UX for fleet platforms at{" "}
-                  <HoverLink
-                    href="https://tiblo.dk"
-                    preset="hero"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
-                  >
-                    Tiblo Digital
-                  </HoverLink>
-                  , engineering WordPress Gutenberg AI workspaces at{" "}
-                  <HoverLink
-                    href="/case-study/get-genie"
-                    preset="ai"
-                    className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
-                  >
-                    GetGenie AI
-                  </HoverLink>
-                  , or building high-throughput laboratory dashboards for{" "}
-                  <HoverLink
-                    href="/case-study/fujifilm-dashboard"
-                    preset="biotech"
-                    className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
-                  >
-                    FujiFilm Diosynth
-                  </HoverLink>
-                  , I bridge complex machine learning models directly into fluid, tactile user flows.
-                </p>
+        {/* Bio & Portrait Composition */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-center mb-16 pb-16 border-b border-neutral-200/80 dark:border-neutral-800">
+          {/* Narrative Left Column */}
+          <div className="lg:col-span-8 space-y-6 text-lg text-neutral-800 dark:text-neutral-200 leading-relaxed max-w-3xl">
+            <p>
+              Most digital products lose their soul in handoff—between Figma canvases and Git pull requests. My work lives in the space where design and engineering are the same craft. I conceive systems with deep empathy for browser paint cycles, layout thrashing, and React reconciliation.
+            </p>
+            <p>
+              Whether leading the 0→1 UX for fleet platforms at{" "}
+              <HoverLink
+                href="https://tiblo.dk"
+                preset="hero"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
+              >
+                Tiblo Digital
+              </HoverLink>
+              , engineering WordPress Gutenberg AI workspaces at{" "}
+              <HoverLink
+                href="/case-study/get-genie"
+                preset="ai"
+                className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
+              >
+                GetGenie AI
+              </HoverLink>
+              , or building high-throughput laboratory dashboards for{" "}
+              <HoverLink
+                href="/case-study/fujifilm-dashboard"
+                preset="biotech"
+                className="font-medium text-black dark:text-white underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-black dark:hover:decoration-white transition-colors"
+              >
+                FujiFilm Diosynth
+              </HoverLink>
+              , I bridge complex machine learning models directly into fluid, tactile user flows.
+            </p>
 
-                {/* Impact Metrics Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
-                    <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
-                      7+
-                    </div>
-                    <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
-                      Years Craft
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
-                    <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
-                      1M+
-                    </div>
-                    <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
-                      Users Served
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
-                    <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
-                      0→1
-                    </div>
-                    <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
-                      To Production
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
-                    <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
-                      60fps
-                    </div>
-                    <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
-                      Tactile Physics
-                    </div>
-                  </div>
+            {/* Impact Metrics Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
+                <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
+                  7+
                 </div>
-
-                <div className="pt-2 flex flex-wrap items-center gap-4 text-base">
-                  <HoverLink
-                    href="/timeline"
-                    preset="hero"
-                    className="inline-flex items-center gap-1.5 font-medium text-black dark:text-white hover:underline underline-offset-4"
-                  >
-                    <span>Explore complete career history &amp; milestones in Timeline</span>
-                    <span aria-hidden="true">→</span>
-                  </HoverLink>
+                <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
+                  Years Craft
                 </div>
               </div>
-
-              {/* Portrait Column */}
-              <div className="lg:col-span-5">
-                <div className="w-full">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-transparent">
-                    <Image
-                      src="/images/man.webp"
-                      alt="Emran Hossain"
-                      width={800}
-                      height={1000}
-                      priority
-                      unoptimized
-                      className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="mt-3">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium text-base text-black dark:text-white">
-                        Emran Hossain
-                      </span>
-                      <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                        Copenhagen / Remote
-                      </span>
-                    </div>
-                    <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-0.5">
-                      Product Design Lead &amp; Engineer
-                    </p>
-                    <div className="mt-3 pt-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-300">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                      </span>
-                      <span>Currently shipping at Tiblo Digital</span>
-                    </div>
-                  </div>
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
+                <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
+                  1M+
+                </div>
+                <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
+                  Users Served
                 </div>
               </div>
-            </section>
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
+                <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
+                  0→1
+                </div>
+                <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
+                  To Production
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800">
+                <div className="text-2xl sm:text-3xl font-serif font-bold text-black dark:text-white tracking-tight">
+                  60fps
+                </div>
+                <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1 tracking-wider">
+                  Tactile Physics
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-base">
+              <HoverLink
+                href="/timeline"
+                preset="hero"
+                className="inline-flex items-center gap-1.5 font-medium text-black dark:text-white hover:underline underline-offset-4"
+              >
+                <span>Explore complete career history &amp; milestones in Timeline</span>
+                <span aria-hidden="true">→</span>
+              </HoverLink>
+            </div>
+          </div>
+
+          {/* Portrait Column */}
+          <div className="lg:col-span-4">
+            <div className="w-full max-w-sm mx-auto lg:max-w-[320px] lg:ml-auto">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-transparent">
+                <Image
+                  src="/images/man.webp"
+                  alt="Emran Hossain"
+                  width={800}
+                  height={1000}
+                  priority
+                  unoptimized
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+              <div className="mt-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-medium text-base text-black dark:text-white">
+                    Emran Hossain
+                  </span>
+                  <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                    Copenhagen / Remote
+                  </span>
+                </div>
+                <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  Product Design Lead &amp; Engineer
+                </p>
+                <div className="mt-3 pt-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-300">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span>Currently shipping at Tiblo Digital</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
             {/* Philosophy / Standards Section */}
             <section className="mb-16 pb-16 border-b border-neutral-200/80 dark:border-neutral-800">
