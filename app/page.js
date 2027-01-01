@@ -243,9 +243,8 @@ export default function Home() {
               .
             </h1>
             <p className="mt-5 text-[14px] leading-relaxed text-neutral-500 dark:text-neutral-400 max-w-md">
-              Currently leading product design at Tiblo Digital in Copenhagen,
-              crafting fast, intuitive software from pixel-perfect interfaces to
-              production code.
+I bring Research, Interaction Design, Prototyping, Engineering and Technical Implementation together to make
+complex workflows easier to use and products easier to build.
             </p>
           </div>
 
